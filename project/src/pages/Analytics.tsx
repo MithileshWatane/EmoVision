@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { PieChart, Pie, BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Cell, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar } from 'recharts';
 import { LayoutDashboard, Camera, Upload, BarChart3, Settings, Menu, X, TrendingUp, Users, Activity, Loader, Heart, AlertTriangle, CheckCircle, Info } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
+import API_BASE from '../config';
 
 export default function Analytics() {
   const [sidebarOpen, setSidebarOpen] = useState(true);
@@ -61,7 +62,7 @@ export default function Analytics() {
             startDate = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
         }
 
-        const response = await fetch(`/api/analytics?startDate=${startDate.toISOString()}&endDate=${now.toISOString()}`, {
+        const response = await fetch(`${API_BASE}/api/analytics?startDate=${startDate.toISOString()}&endDate=${now.toISOString()}`, {
           headers: {
             'Authorization': `Bearer ${token}`,
           },

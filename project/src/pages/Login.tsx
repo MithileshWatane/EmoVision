@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
 import { Mail, Lock, Eye, EyeOff, Brain } from 'lucide-react';
 import { useToast } from '../contexts/ToastContext';
+import API_BASE from '../config';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -52,7 +53,7 @@ export default function Login() {
     setLoading(true);
 
     try {
-      const response = await fetch('/api/auth/login', {
+      const response = await fetch(`${API_BASE}/api/auth/login`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

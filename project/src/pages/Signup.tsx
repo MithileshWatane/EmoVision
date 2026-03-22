@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
 import { Mail, Lock, Eye, EyeOff, Brain, User } from 'lucide-react';
 import { useToast } from '../contexts/ToastContext';
+import API_BASE from '../config';
 
 export default function Signup() {
   const [name, setName] = useState('');
@@ -65,7 +66,7 @@ export default function Signup() {
     setLoading(true);
 
     try {
-      const response = await fetch('/api/auth/register', {
+      const response = await fetch(`${API_BASE}/api/auth/register`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
